@@ -38,7 +38,7 @@ fn main() {
             let mut j=1;
             while j*2<=size {
                 let mut c=j*2;
-                if c<size && heap[c+1]<heap[c] {c+=1;}
+                c+=(c<size && heap[c+1]<heap[c]) as usize;
                 if tail<=heap[c] { break; }
                 heap[j]=heap[c];
                 j=c;
